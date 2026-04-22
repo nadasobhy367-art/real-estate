@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>موقع العقارات — اعثر على عقارك المثالي</title>
+<meta name="description" content="منصة موثوقة للبحث عن أفضل العقارات في مصر. شقق، فيلات، تاون هاوس وأراضي بأفضل الأسعار."/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-light:#eff6ff;
+  --green:#16a34a;--orange:#ea580c;--red:#dc2626;--yellow:#f59e0b;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;
+  --gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;
+  --white:#fff;--radius:8px;--shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,0.07),0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg:0 10px 15px rgba(0,0,0,0.1),0 4px 6px rgba(0,0,0,0.05);
+  --shadow-xl:0 20px 25px rgba(0,0,0,0.1),0 10px 10px rgba(0,0,0,0.04);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;color:var(--gray-800);background:var(--gray-50);}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:'Cairo',sans-serif;}
+img{max-width:100%;}
+
+/* CONTAINER */
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+
+/* ── HEADER ── */
+.header{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:100;box-shadow:var(--shadow);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
+.header-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-icon{width:38px;height:38px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.logo-icon i{color:white;font-size:17px;}
+.logo-text{font-size:20px;font-weight:800;color:var(--gray-900);}
+.header-nav{display:flex;align-items:center;gap:8px;}
+.nav-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius);font-size:14px;font-weight:600;border:none;background:transparent;color:var(--blue);transition:all .2s;}
+.nav-btn:hover{background:var(--blue-light);}
+.nav-btn .badge{background:var(--red);color:white;font-size:10px;padding:1px 6px;border-radius:10px;font-weight:700;}
+
+/* ── PAGES ── */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ── HERO ── */
+.hero{position:relative;height:420px;overflow:hidden;display:flex;align-items:center;}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1600&q=80');background-size:cover;background-position:center;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,58,138,.9) 0%,rgba(29,78,216,.75) 100%);}
+.hero-content{position:relative;z-index:1;width:100%;text-align:center;color:white;padding:0 1rem;}
+.hero-content h1{font-size:clamp(28px,5vw,48px);font-weight:800;margin-bottom:12px;line-height:1.2;}
+.hero-content h1 span{color:#fbbf24;}
+.hero-content p{font-size:16px;color:rgba(255,255,255,.85);margin-bottom:32px;max-width:540px;margin-left:auto;margin-right:auto;}
+.hero-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+.hero-stat{text-align:center;}
+.hero-stat .num{display:block;font-size:28px;font-weight:800;color:#fbbf24;}
+.hero-stat .lbl{font-size:13px;color:rgba(255,255,255,.7);}
+
+/* ── SEARCH BAR ── */
+.search-bar{background:white;border-bottom:1px solid var(--gray-200);position:sticky;top:68px;z-index:90;box-shadow:var(--shadow);}
+.search-inner{padding:14px 0;}
+.search-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.search-input-wrap{flex:1;min-width:200px;position:relative;}
+.search-input-wrap i{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:15px;}
+.search-input{width:100%;padding:10px 40px 10px 12px;border:1px solid var(--gray-300);border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:14px;color:var(--gray-800);outline:none;transition:border .2s;}
+.search-input:focus{border-color:var(--blue);}
+.filter-select{padding:10px 14px;border:1px solid var(--gray-300);border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:13px;color:var(--gray-700);outline:none;background:white;min-width:130px;cursor:pointer;}
+.filter-select:focus{border-color:var(--blue);}
+.btn-blue{padding:10px 20px;background:var(--blue);color:white;border:none;border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;transition:all .2s;display:flex;align-items:center;gap:6px;}
+.btn-blue:hover{background:var(--blue-dark);transform:translateY(-1px);}
+.btn-gray{padding:10px 16px;background:var(--gray-100);color:var(--gray-600);border:none;border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:13px;font-weight:500;transition:all .2s;}
+.btn-gray:hover{background:var(--gray-200);}
+
+/* ── PROPERTIES GRID ── */
+.properties-section{padding:32px 0;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.section-header h2{font-size:20px;font-weight:700;color:var(--gray-900);}
+.count-badge{background:var(--blue-light);color:var(--blue);font-size:13px;font-weight:700;padding:4px 12px;border-radius:20px;}
+.props-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.no-results{text-align:center;padding:60px 20px;background:white;border-radius:14px;box-shadow:var(--shadow);}
+.no-results i{font-size:48px;color:var(--gray-300);margin-bottom:16px;}
+.no-results h3{font-size:20px;font-weight:700;color:var(--gray-700);margin-bottom:8px;}
+.no-results p{color:var(--gray-500);font-size:14px;margin-bottom:20px;}
+
+/* ── PROPERTY CARD ── */
+.prop-card{background:white;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--gray-100);cursor:pointer;transition:all .3s;}
+.prop-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-xl);border-color:transparent;}
+.prop-card-img{position:relative;height:190px;overflow:hidden;background:var(--gray-100);}
+.prop-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.prop-card:hover .prop-card-img img{transform:scale(1.07);}
+.prop-badge{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.badge-new{background:rgba(29,78,216,.9);color:white;}
+.badge-special{background:rgba(234,88,12,.9);color:white;}
+.badge-sold{background:rgba(107,114,128,.9);color:white;}
+.prop-fav{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);border:none;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.prop-fav:hover{background:white;transform:scale(1.1);}
+.prop-fav i{font-size:14px;color:var(--gray-400);transition:color .2s;}
+.prop-fav.active i{color:var(--red);}
+.prop-fav.active i::before{content:"\f004";}
+.prop-body{padding:14px;}
+.prop-location{font-size:12px;color:var(--gray-500);margin-bottom:5px;display:flex;align-items:center;gap:4px;}
+.prop-title{font-size:15px;font-weight:700;color:var(--gray-900);margin-bottom:6px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.prop-desc{font-size:12px;color:var(--gray-500);margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;}
+.prop-features{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--gray-100);border-bottom:1px solid var(--gray-100);margin-bottom:10px;}
+.prop-feat{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--gray-600);}
+.prop-feat i{color:var(--blue);font-size:13px;}
+.prop-footer{display:flex;align-items:center;justify-content:space-between;}
+.prop-price{font-size:20px;font-weight:800;color:var(--blue);}
+.prop-price span{font-size:11px;color:var(--gray-500);font-weight:400;margin-right:2px;}
+.prop-type{font-size:11px;background:var(--gray-100);color:var(--gray-600);padding:3px 10px;border-radius:6px;font-weight:600;}
+.prop-compare{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--gray-500);cursor:pointer;border:none;background:none;font-family:'Cairo',sans-serif;padding:3px 8px;border-radius:6px;transition:all .2s;}
+.prop-compare:hover{background:var(--blue-light);color:var(--blue);}
+.prop-compare.active{background:var(--blue-light);color:var(--blue);}
+
+/* ── DETAIL PAGE ── */
+.detail-header{background:white;border-bottom:1px solid var(--gray-200);padding:14px 0;position:sticky;top:68px;z-index:90;}
+.back-btn{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--blue);border:none;background:none;font-family:'Cairo',sans-serif;cursor:pointer;transition:gap .2s;}
+.back-btn:hover{gap:10px;}
+.detail-grid{display:grid;grid-template-columns:1fr 340px;gap:28px;padding:28px 0;}
+.gallery{border-radius:14px;overflow:hidden;margin-bottom:20px;background:var(--gray-100);}
+.gallery-main{height:340px;position:relative;}
+.gallery-main img{width:100%;height:100%;object-fit:cover;}
+.gallery-thumbs{display:flex;gap:8px;padding:10px;background:var(--gray-50);}
+.gallery-thumb{width:80px;height:60px;border-radius:6px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border .2s;flex-shrink:0;}
+.gallery-thumb:hover,.gallery-thumb.active{border-color:var(--blue);}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover;}
+.detail-card{background:white;border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px;}
+.detail-card h2{font-size:17px;font-weight:700;color:var(--gray-900);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gray-100);}
+.detail-title{font-size:24px;font-weight:800;color:var(--gray-900);margin-bottom:8px;}
+.detail-loc{display:flex;align-items:center;gap:6px;color:var(--gray-500);font-size:14px;margin-bottom:6px;}
+.detail-loc i{color:var(--blue);}
+.detail-type-tag{display:inline-block;background:var(--blue-light);color:var(--blue);font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;}
+.specs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.spec-box{border-radius:10px;padding:14px;text-align:center;}
+.spec-box.blue{background:#eff6ff;}
+.spec-box.green{background:#f0fdf4;}
+.spec-box.orange{background:#fff7ed;}
+.spec-box i{font-size:20px;margin-bottom:6px;display:block;}
+.spec-box.blue i{color:var(--blue);}
+.spec-box.green i{color:var(--green);}
+.spec-box.orange i{color:var(--orange);}
+.spec-box .spec-lbl{font-size:11px;color:var(--gray-500);margin-bottom:3px;}
+.spec-box .spec-val{font-size:16px;font-weight:800;color:var(--gray-900);}
+.features-list{display:flex;flex-direction:column;gap:8px;}
+.feat-row{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gray-700);}
+.feat-row i{color:var(--green);font-size:15px;}
+
+/* PRICE CARD */
+.price-card{background:white;border-radius:14px;padding:22px;box-shadow:var(--shadow-lg);position:sticky;top:140px;}
+.price-label{font-size:12px;color:var(--gray-500);margin-bottom:4px;}
+.price-value{font-size:36px;font-weight:800;color:var(--blue);margin-bottom:2px;}
+.price-currency{font-size:14px;color:var(--gray-500);font-weight:400;}
+.stars{display:flex;gap:3px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--gray-100);}
+.stars i{font-size:14px;color:var(--gray-200);}
+.stars i.filled{color:var(--yellow);}
+.stars .review-count{font-size:12px;color:var(--gray-500);margin-right:6px;align-self:center;}
+.price-actions{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.btn-full{width:100%;padding:12px;border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;border:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;}
+.btn-full.blue{background:var(--blue);color:white;}
+.btn-full.blue:hover{background:var(--blue-dark);}
+.btn-full.green{background:var(--green);color:white;}
+.btn-full.green:hover{background:#15803d;}
+.btn-full.outline{background:transparent;color:var(--blue);border:2px solid var(--blue);}
+.btn-full.outline:hover{background:var(--blue-light);}
+.btn-full.fav{background:transparent;color:var(--red);border:2px solid var(--red);}
+.btn-full.fav:hover{background:#fef2f2;}
+
+/* REVIEWS */
+.review-form{background:var(--gray-50);border-radius:10px;padding:16px;margin-bottom:20px;}
+.review-form h3{font-size:15px;font-weight:700;margin-bottom:14px;}
+.form-group{margin-bottom:12px;}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:5px;}
+.form-input{width:100%;padding:9px 12px;border:1px solid var(--gray-300);border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:13px;outline:none;transition:border .2s;}
+.form-input:focus{border-color:var(--blue);}
+.star-picker{display:flex;gap:6px;}
+.star-pick{font-size:22px;cursor:pointer;color:var(--gray-200);transition:color .15s;}
+.star-pick.active{color:var(--yellow);}
+.submit-btn{width:100%;padding:10px;background:var(--blue);color:white;border:none;border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.submit-btn:hover{background:var(--blue-dark);}
+.success-msg{text-align:center;color:var(--green);font-size:13px;font-weight:600;margin-top:8px;}
+.review-item{border:1px solid var(--gray-200);border-radius:10px;padding:14px;margin-bottom:10px;}
+.review-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.review-author{font-size:14px;font-weight:700;color:var(--gray-900);}
+.review-date{font-size:11px;color:var(--gray-400);}
+.review-stars{display:flex;gap:2px;margin-bottom:8px;}
+.review-stars i{font-size:12px;color:var(--gray-200);}
+.review-stars i.filled{color:var(--yellow);}
+.review-text{font-size:13px;color:var(--gray-600);line-height:1.6;}
+.no-reviews{text-align:center;color:var(--gray-400);font-size:13px;padding:20px;}
+
+/* FAVORITES PAGE */
+.page-header{background:white;border-bottom:1px solid var(--gray-200);padding:16px 0;position:sticky;top:68px;z-index:90;}
+.page-header-inner{display:flex;align-items:center;gap:12px;}
+.page-header h1{font-size:20px;font-weight:800;color:var(--gray-900);display:flex;align-items:center;gap:8px;}
+
+/* COMPARISON PAGE */
+.comparison-table-wrap{overflow-x:auto;}
+.comparison-table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);}
+.comparison-table th,.comparison-table td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--gray-100);}
+.comparison-table th{background:var(--gray-50);font-weight:700;font-size:13px;color:var(--gray-700);}
+.comparison-table tr:last-child td{border-bottom:none;}
+.comparison-table tr:nth-child(even) td:not(:first-child){background:#fafafa;}
+.comp-prop-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.comp-prop-name{font-size:13px;font-weight:700;color:var(--gray-900);}
+.comp-prop-loc{font-size:11px;color:var(--gray-500);}
+.comp-remove{background:none;border:none;cursor:pointer;color:var(--red);padding:2px;transition:opacity .2s;}
+.comp-remove:hover{opacity:.7;}
+.row-label{font-weight:700;font-size:13px;color:var(--gray-800);}
+
+/* FOOTER */
+.footer{background:var(--gray-900);color:white;margin-top:48px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding:48px 0 32px;}
+.footer-brand h3{font-size:18px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.footer-brand h3 i{color:var(--yellow);}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.8;}
+.footer-col h4{font-size:14px;font-weight:700;margin-bottom:16px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul a,.footer-col ul li{font-size:13px;color:rgba(255,255,255,.5);transition:color .2s;}
+.footer-col ul a:hover{color:white;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:20px 0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.35);}
+.social-links{display:flex;gap:10px;}
+.social-links a{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);transition:all .2s;font-size:14px;}
+.social-links a:hover{background:var(--blue);border-color:var(--blue);color:white;}
+
+/* BACK TO TOP */
+.back-top{position:fixed;bottom:24px;left:24px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:white;border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s;box-shadow:var(--shadow-md);z-index:500;}
+.back-top.show{opacity:1;visibility:visible;}
+.back-top:hover{background:var(--blue-dark);transform:translateY(-3px);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--gray-900);color:white;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:9999;opacity:0;transform:translateY(20px);transition:all .3s;display:flex;align-items:center;gap:8px;}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast.success{border-right:4px solid var(--green);}
+.toast.info{border-right:4px solid var(--blue);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.props-grid{grid-template-columns:repeat(2,1fr);}.detail-grid{grid-template-columns:1fr;}.price-card{position:static;}}
+@media(max-width:700px){.props-grid{grid-template-columns:1fr;}.search-row{flex-direction:column;}.filter-select{width:100%;}.hero{height:340px;}.hero-stats{gap:20px;}.footer-grid{grid-template-columns:1fr;}.specs-grid{grid-template-columns:repeat(2,1fr);}header .logo-text{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <div class="header-logo" onclick="goPage('home')">
+        <div class="logo-icon"><i class="fas fa-building"></i></div>
+        <span class="logo-text">موقع العقارات</span>
+      </div>
+      <div class="header-nav">
+        <button class="nav-btn" onclick="goPage('home')"><i class="fas fa-home"></i> الرئيسية</button>
+        <button class="nav-btn" onclick="goPage('favorites')">
+          <i class="fas fa-heart"></i> المفضلة
+          <span class="badge" id="favCount" style="display:none">0</span>
+        </button>
+        <button class="nav-btn" onclick="goPage('comparison')">
+          <i class="fas fa-balance-scale"></i> المقارنة
+          <span class="badge" id="cmpCount" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>اعثر على <span>عقارك المثالي</span></h1>
+      <p>استكشف مجموعة واسعة من العقارات الفاخرة والمتوسطة بأفضل الأسعار في مصر</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="num">6+</span><span class="lbl">عقار متاح</span></div>
+        <div class="hero-stat"><span class="num">8</span><span class="lbl">منطقة</span></div>
+        <div class="hero-stat"><span class="num">100%</span><span class="lbl">موثوقية</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-bar">
+    <div class="container">
+      <div class="search-inner">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن عقار، موقع، نوع..." oninput="applyFilters()"/>
+          </div>
+          <select class="filter-select" id="typeFilter" onchange="applyFilters()">
+            <option value="">كل الأنواع</option>
+            <option value="apartment">شقة</option>
+            <option value="villa">فيلا</option>
+            <option value="townhouse">تاون هاوس</option>
+            <option value="land">أرض</option>
+          </select>
+          <select class="filter-select" id="locFilter" onchange="applyFilters()">
+            <option value="">كل المناطق</option>
+            <option>وسط البلد</option><option>المقطم</option>
+            <option>النيل</option><option>الزمالك</option>
+            <option>التجمع الخامس</option><option>الشروق</option>
+            <option>مدينة نصر</option><option>الرحاب</option>
+          </select>
+          <select class="filter-select" id="priceFilter" onchange="applyFilters()">
+            <option value="">كل الأسعار</option>
+            <option value="0-500000">أقل من 500 ألف</option>
+            <option value="500000-1000000">500 ألف - 1 مليون</option>
+            <option value="1000000-2000000">1 - 2 مليون</option>
+            <option value="2000000-99999999">أكثر من 2 مليون</option>
+          </select>
+          <button class="btn-gray" onclick="resetFilters()"><i class="fas fa-redo"></i> إعادة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROPERTIES -->
+  <div class="properties-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>العقارات المتاحة</h2>
+        <span class="count-badge" id="resultsCount">6 عقار</span>
+      </div>
+      <div class="props-grid" id="propsGrid"></div>
+      <div class="no-results" id="noResults" style="display:none">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3>لا توجد نتائج</h3>
+        <p>لم نجد عقارات تطابق معايير البحث الخاصة بك</p>
+        <button class="btn-blue" onclick="resetFilters()">إعادة تعيين البحث</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3><i class="fas fa-building"></i> موقع العقارات</h3>
+          <p>منصة موثوقة للبحث عن أفضل العقارات في السوق المصري. شقق، فيلات، تاون هاوس وأراضي بأفضل الأسعار.</p>
+        </div>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a onclick="goPage('home')">البحث</a></li>
+            <li><a onclick="goPage('favorites')">المفضلة</a></li>
+            <li><a onclick="goPage('comparison')">المقارنة</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>التواصل</h4>
+          <ul>
+            <li>info@realestate.com</li>
+            <li>+20 100 000 0000</li>
+            <li>القاهرة، مصر</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 موقع العقارات. جميع الحقوق محفوظة.</span>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- DETAIL PAGE -->
+<div class="page" id="page-detail">
+  <div class="detail-header">
+    <div class="container">
+      <button class="back-btn" onclick="goPage('home')"><i class="fas fa-arrow-right"></i> العودة للقائمة</button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="detail-grid">
+      <div>
+        <!-- Gallery -->
+        <div class="gallery detail-card" style="padding:0;overflow:hidden;">
+          <div class="gallery-main"><img id="galleryMain" src="" alt=""/></div>
+          <div class="gallery-thumbs" id="galleryThumbs"></div>
+        </div>
+
+        <!-- Info -->
+        <div class="detail-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+            <div>
+              <div class="detail-title" id="detailTitle"></div>
+              <div class="detail-loc"><i class="fas fa-map-marker-alt"></i><span id="detailLoc"></span></div>
+            </div>
+            <span class="detail-type-tag" id="detailType"></span>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="detail-card">
+          <h2>الوصف</h2>
+          <p style="font-size:14px;color:var(--gray-600);line-height:1.8;" id="detailDesc"></p>
+        </div>
+
+        <!-- Specs -->
+        <div class="detail-card">
+          <h2>المواصفات</h2>
+          <div class="specs-grid" id="detailSpecs"></div>
+        </div>
+
+        <!-- Features -->
+        <div class="detail-card">
+          <h2>المميزات</h2>
+          <div class="features-list">
+            <div class="feat-row"><i class="fas fa-check-circle"></i><span>موقع متميز وسهل الوصول</span></div>
+            <div class="feat-row"><i class="fas fa-check-circle"></i><span>أمن وحراسة على مدار الساعة</span></div>
+            <div class="feat-row"><i class="fas fa-check-circle"></i><span>موقف سيارات خاص</span></div>
+            <div class="feat-row"><i class="fas fa-check-circle"></i><span>قريب من الخدمات والمرافق</span></div>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="detail-card">
+          <h2>التقييمات والآراء</h2>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--gray-100);">
+            <div>
+              <div style="font-size:40px;font-weight:800;color:var(--gray-900);" id="detailRating"></div>
+              <div style="font-size:12px;color:var(--gray-500);" id="detailReviewCount"></div>
+            </div>
+            <div><div class="stars" id="detailStars"></div><div style="font-size:12px;color:var(--gray-500);">تقييم عام ممتاز</div></div>
+          </div>
+          <div class="review-form">
+            <h3>أضف تقييمك</h3>
+            <div class="form-group">
+              <label>الاسم</label>
+              <input type="text" class="form-input" id="reviewName" placeholder="أدخل اسمك"/>
+            </div>
+            <div class="form-group">
+              <label>التقييم</label>
+              <div class="star-picker" id="starPicker">
+                <span class="star-pick active" data-val="1" onclick="setRating(1)">★</span>
+                <span class="star-pick active" data-val="2" onclick="setRating(2)">★</span>
+                <span class="star-pick active" data-val="3" onclick="setRating(3)">★</span>
+                <span class="star-pick active" data-val="4" onclick="setRating(4)">★</span>
+                <span class="star-pick active" data-val="5" onclick="setRating(5)">★</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>تعليقك</label>
+              <textarea class="form-input" id="reviewComment" rows="3" placeholder="شارك رأيك حول هذا العقار..."></textarea>
+            </div>
+            <button class="submit-btn" onclick="submitReview()"><i class="fas fa-paper-plane"></i> إرسال التقييم</button>
+            <div class="success-msg" id="reviewSuccess" style="display:none">✓ تم إضافة تقييمك بنجاح!</div>
+          </div>
+          <div id="reviewsList"></div>
+        </div>
+      </div>
+
+      <!-- Price Card -->
+      <div>
+        <div class="price-card">
+          <div class="price-label">السعر</div>
+          <div class="price-value" id="detailPrice"></div>
+          <div class="stars" id="priceStars" style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--gray-100);"></div>
+          <div class="price-actions">
+            <button class="btn-full blue" onclick="callUs()"><i class="fas fa-phone"></i> اتصل بنا</button>
+            <button class="btn-full green" onclick="whatsapp()"><i class="fab fa-whatsapp"></i> واتساب</button>
+            <button class="btn-full outline" id="favBtn" onclick="toggleFavDetail()"><i class="far fa-heart"></i> أضف للمفضلة</button>
+            <button class="btn-full outline" id="cmpBtn" onclick="toggleCmpDetail()"><i class="fas fa-balance-scale"></i> أضف للمقارنة</button>
+          </div>
+          <div style="background:var(--gray-50);border-radius:10px;padding:14px;font-size:13px;color:var(--gray-600);">
+            <div style="font-weight:700;margin-bottom:8px;color:var(--gray-800);">معلومات التواصل</div>
+            <div style="margin-bottom:6px;"><i class="fas fa-envelope" style="color:var(--blue);margin-left:6px;"></i>info@realestate.com</div>
+            <div><i class="fas fa-phone" style="color:var(--blue);margin-left:6px;"></i>+20 100 000 0000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAVORITES PAGE -->
+<div class="page" id="page-favorites">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-header-inner">
+        <button class="back-btn" onclick="goPage('home')"><i class="fas fa-arrow-right"></i> العودة</button>
+        <h1><i class="fas fa-heart" style="color:var(--red)"></i> المفضلة</h1>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="padding-top:28px;padding-bottom:48px;">
+    <div id="favsGrid" class="props-grid"></div>
+    <div id="favsEmpty" class="no-results" style="display:none">
+      <i class="fas fa-heart" style="color:var(--red);opacity:.3;"></i>
+      <h3>لا توجد عقارات مفضلة</h3>
+      <p>أضف عقارات لقائمة المفضلة لحفظها هنا</p>
+      <button class="btn-blue" onclick="goPage('home')">ابدأ البحث</button>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON PAGE -->
+<div class="page" id="page-comparison">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-header-inner">
+        <button class="back-btn" onclick="goPage('home')"><i class="fas fa-arrow-right"></i> العودة</button>
+        <h1><i class="fas fa-balance-scale" style="color:var(--blue)"></i> مقارنة العقارات</h1>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="padding-top:28px;padding-bottom:48px;">
+    <div class="comparison-table-wrap" id="cmpTableWrap"></div>
+    <div id="cmpEmpty" class="no-results" style="display:none">
+      <i class="fas fa-balance-scale" style="color:var(--blue);opacity:.3;"></i>
+      <h3>لا توجد عقارات للمقارنة</h3>
+      <p>أضف عقارات للمقارنة من صفحة التفاصيل</p>
+      <button class="btn-blue" onclick="goPage('home')">العودة للبحث</button>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const PROPERTIES = [
+  {id:'1',title:'شقة فاخرة بإطلالة بانورامية',desc:'شقة حديثة بتصميم عصري مع إطلالة خلابة على المدينة. تتميز بأرضيات رخامية وإضاءة طبيعية وفيرة.',price:850000,area:180,bedrooms:3,bathrooms:2,type:'apartment',location:'وسط البلد',badge:'new',rating:4.8,reviews:24,image:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80',images:['https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80','https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80']},
+  {id:'2',title:'فيلا حديثة مع حديقة',desc:'فيلا فاخرة بتصميم معماري حديث، تتضمن حديقة خضراء واسعة وملعب خاص.',price:2500000,area:450,bedrooms:5,bathrooms:4,type:'villa',location:'المقطم',badge:'special',rating:4.9,reviews:18,image:'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80',images:['https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80']},
+  {id:'3',title:'شقة سكنية مريحة',desc:'شقة عملية وموفرة بموقع استراتيجي بالقرب من المتاجر والمدارس والمستشفيات.',price:450000,area:120,bedrooms:2,bathrooms:1,type:'apartment',location:'النيل',badge:null,rating:4.5,reviews:12,image:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80',images:['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80','https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80']},
+  {id:'4',title:'شقة مودرن بمطبخ فاخر',desc:'شقة بمطبخ مفتوح مع أجهزة كهربائية عالية الجودة وتصميم عصري.',price:650000,area:150,bedrooms:3,bathrooms:2,type:'apartment',location:'الزمالك',badge:null,rating:4.7,reviews:15,image:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80',images:['https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80','https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80']},
+  {id:'5',title:'تاون هاوس عصري 3 طوابق',desc:'تاون هاوس بثلاث طوابق مع تراس خاص وموقف سيارة.',price:1200000,area:200,bedrooms:4,bathrooms:3,type:'townhouse',location:'التجمع الخامس',badge:null,rating:4.6,reviews:10,image:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80',images:['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80']},
+  {id:'6',title:'أرض بموقع استراتيجي',desc:'أرض سكنية بموقع ممتاز قابلة للتطوير في منطقة آمنة ومتنامية.',price:800000,area:500,bedrooms:0,bathrooms:0,type:'land',location:'الشروق',badge:null,rating:4.3,reviews:8,image:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80',images:['https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80','https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80']},
+];
+
+let favorites = JSON.parse(localStorage.getItem('re_favs')||'[]');
+let comparison = JSON.parse(localStorage.getItem('re_cmp')||'[]');
+let reviews = JSON.parse(localStorage.getItem('re_reviews')||'{}');
+let currentProp = null;
+let currentRating = 5;
+let filtered = [...PROPERTIES];
+
+// ── HELPERS ──
+const fmt = p => p>=1000000?`${(p/1000000).toFixed(1)} مليون`:p>=1000?`${(p/1000).toFixed(0)} ألف`:p;
+const typeLabel = t=>({apartment:'شقة',villa:'فيلا',townhouse:'تاون هاوس',land:'أرض'}[t]||t);
+const starsHTML = (r,sz=14) => [1,2,3,4,5].map(s=>`<i class="fas fa-star${s<=Math.round(r)?'':'-o'}" style="font-size:${sz}px;color:${s<=Math.round(r)?'#f59e0b':'#d1d5db'}"></i>`).join('');
+
+function saveFavs(){localStorage.setItem('re_favs',JSON.stringify(favorites));updateBadges();}
+function saveCmp(){localStorage.setItem('re_cmp',JSON.stringify(comparison));updateBadges();}
+function saveReviews(){localStorage.setItem('re_reviews',JSON.stringify(reviews));}
+
+function updateBadges(){
+  const fc=document.getElementById('favCount');
+  const cc=document.getElementById('cmpCount');
+  fc.textContent=favorites.length;fc.style.display=favorites.length?'':'none';
+  cc.textContent=comparison.length;cc.style.display=comparison.length?'':'none';
+}
+
+function showToast(msg,type='info'){
+  const t=document.getElementById('toast');
+  t.innerHTML=`<i class="fas fa-${type==='success'?'check-circle':'info-circle'}"></i>${msg}`;
+  t.className=`toast ${type} show`;
+  setTimeout(()=>t.className='toast',2500);
+}
+
+// ── PAGES ──
+function goPage(pg, propId=null){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+pg).classList.add('active');
+  window.scrollTo(0,0);
+  if(pg==='home') renderGrid();
+  if(pg==='favorites') renderFavs();
+  if(pg==='comparison') renderComparison();
+  if(pg==='detail' && propId) openDetail(propId);
+}
+
+// ── RENDER GRID ──
+function renderCard(p){
+  const isFav=favorites.includes(p.id);
+  const isCmp=comparison.includes(p.id);
+  const badgeHTML=p.badge?`<div class="prop-badge badge-${p.badge}">${{new:'جديد',special:'عرض خاص',sold:'مبيع'}[p.badge]}</div>`:'';
+  return `<div class="prop-card" onclick="goPage('detail','${p.id}')">
+    <div class="prop-card-img">
+      <img src="${p.image}" alt="${p.title}" loading="lazy"/>
+      ${badgeHTML}
+      <button class="prop-fav ${isFav?'active':''}" onclick="event.stopPropagation();toggleFav('${p.id}')" title="المفضلة">
+        <i class="${isFav?'fas':'far'} fa-heart" style="color:${isFav?'var(--red)':'var(--gray-400)'}"></i>
+      </button>
+    </div>
+    <div class="prop-body">
+      <div class="prop-location"><i class="fas fa-map-marker-alt" style="color:var(--blue);font-size:11px;"></i>${p.location}</div>
+      <div class="prop-title">${p.title}</div>
+      <div class="prop-desc">${p.desc}</div>
+      <div class="prop-features">
+        ${p.area?`<div class="prop-feat"><i class="fas fa-ruler-combined"></i>${p.area} م²</div>`:''}
+        ${p.bedrooms?`<div class="prop-feat"><i class="fas fa-bed"></i>${p.bedrooms}</div>`:''}
+        ${p.bathrooms?`<div class="prop-feat"><i class="fas fa-bath"></i>${p.bathrooms}</div>`:''}
+        <div class="prop-feat"><i class="fas fa-star" style="color:var(--yellow);"></i>${p.rating}</div>
+      </div>
+      <div class="prop-footer">
+        <div>
+          <div class="prop-price">${fmt(p.price)} <span>ج.م</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+          <span class="prop-type">${typeLabel(p.type)}</span>
+          <button class="prop-compare ${isCmp?'active':''}" onclick="event.stopPropagation();toggleCmp('${p.id}')">
+            <i class="fas fa-balance-scale"></i>${isCmp?'إزالة':'مقارنة'}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderGrid(){
+  const grid=document.getElementById('propsGrid');
+  const noRes=document.getElementById('noResults');
+  const count=document.getElementById('resultsCount');
+  if(!filtered.length){grid.innerHTML='';noRes.style.display='block';count.textContent='0 نتيجة';return;}
+  noRes.style.display='none';
+  count.textContent=`${filtered.length} عقار`;
+  grid.innerHTML=filtered.map(renderCard).join('');
+}
+
+// ── FILTERS ──
+function applyFilters(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const type=document.getElementById('typeFilter').value;
+  const loc=document.getElementById('locFilter').value;
+  const price=document.getElementById('priceFilter').value;
+  filtered=PROPERTIES.filter(p=>{
+    if(q&&!p.title.toLowerCase().includes(q)&&!p.location.toLowerCase().includes(q)&&!p.desc.toLowerCase().includes(q))return false;
+    if(type&&p.type!==type)return false;
+    if(loc&&p.location!==loc)return false;
+    if(price){const[mn,mx]=price.split('-').map(Number);if(p.price<mn||p.price>mx)return false;}
+    return true;
+  });
+  renderGrid();
+}
+function resetFilters(){
+  document.getElementById('searchInput').value='';
+  document.getElementById('typeFilter').value='';
+  document.getElementById('locFilter').value='';
+  document.getElementById('priceFilter').value='';
+  filtered=[...PROPERTIES];renderGrid();
+}
+
+// ── FAV / CMP ──
+function toggleFav(id){
+  if(favorites.includes(id)){favorites=favorites.filter(f=>f!==id);showToast('تم الحذف من المفضلة');}
+  else{favorites.push(id);showToast('تم الإضافة للمفضلة ❤️','success');}
+  saveFavs();renderGrid();
+  if(currentProp?.id===id) updateDetailBtns();
+}
+function toggleCmp(id){
+  if(comparison.includes(id)){comparison=comparison.filter(c=>c!==id);showToast('تم الحذف من المقارنة');}
+  else if(comparison.length>=3){showToast('يمكنك مقارنة 3 عقارات فقط');}
+  else{comparison.push(id);showToast('تم الإضافة للمقارنة','success');}
+  saveCmp();renderGrid();
+  if(currentProp?.id===id) updateDetailBtns();
+}
+function toggleFavDetail(){toggleFav(currentProp.id);}
+function toggleCmpDetail(){toggleCmp(currentProp.id);}
+function updateDetailBtns(){
+  if(!currentProp)return;
+  const fb=document.getElementById('favBtn');
+  const cb=document.getElementById('cmpBtn');
+  const isFav=favorites.includes(currentProp.id);
+  const isCmp=comparison.includes(currentProp.id);
+  fb.innerHTML=`<i class="${isFav?'fas':'far'} fa-heart"></i> ${isFav?'إزالة من المفضلة':'أضف للمفضلة'}`;
+  fb.className=`btn-full ${isFav?'fav':'outline'}`;
+  cb.innerHTML=`<i class="fas fa-balance-scale"></i> ${isCmp?'إزالة من المقارنة':'أضف للمقارنة'}`;
+}
+
+// ── DETAIL ──
+function openDetail(id){
+  currentProp=PROPERTIES.find(p=>p.id===id);
+  if(!currentProp)return;
+  document.getElementById('detailTitle').textContent=currentProp.title;
+  document.getElementById('detailLoc').textContent=currentProp.location;
+  document.getElementById('detailType').textContent=typeLabel(currentProp.type);
+  document.getElementById('detailDesc').textContent=currentProp.desc;
+  document.getElementById('detailPrice').innerHTML=`${fmt(currentProp.price)} <span class="price-currency">ج.م</span>`;
+  document.getElementById('detailRating').textContent=currentProp.rating.toFixed(1);
+  const propRevs=reviews[id]||[];
+  document.getElementById('detailReviewCount').textContent=`${currentProp.reviews+propRevs.length} تقييم`;
+  document.getElementById('detailStars').innerHTML=starsHTML(currentProp.rating);
+  document.getElementById('priceStars').innerHTML=starsHTML(currentProp.rating)+`<span class="review-count">(${currentProp.reviews} تقييم)</span>`;
+  // Specs
+  let specs=`<div class="spec-box blue"><i class="fas fa-ruler-combined"></i><div class="spec-lbl">المساحة</div><div class="spec-val">${currentProp.area} م²</div></div>`;
+  if(currentProp.bedrooms) specs+=`<div class="spec-box green"><i class="fas fa-bed"></i><div class="spec-lbl">غرف النوم</div><div class="spec-val">${currentProp.bedrooms}</div></div>`;
+  if(currentProp.bathrooms) specs+=`<div class="spec-box orange"><i class="fas fa-bath"></i><div class="spec-lbl">الحمامات</div><div class="spec-val">${currentProp.bathrooms}</div></div>`;
+  document.getElementById('detailSpecs').innerHTML=specs;
+  // Gallery
+  document.getElementById('galleryMain').src=currentProp.images[0];
+  document.getElementById('galleryThumbs').innerHTML=currentProp.images.map((img,i)=>
+    `<div class="gallery-thumb ${i===0?'active':''}" onclick="switchImg(this,'${img}')"><img src="${img}" alt=""/></div>`
+  ).join('');
+  updateDetailBtns();
+  renderReviews(id);
+  currentRating=5;setRating(5);
+  document.getElementById('reviewName').value='';
+  document.getElementById('reviewComment').value='';
+  document.getElementById('reviewSuccess').style.display='none';
+}
+function switchImg(el,src){
+  document.getElementById('galleryMain').src=src;
+  document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── REVIEWS ──
+function setRating(r){
+  currentRating=r;
+  document.querySelectorAll('.star-pick').forEach((s,i)=>{
+    s.classList.toggle('active',i<r);
+    s.style.color=i<r?'#f59e0b':'#d1d5db';
+  });
+}
+function submitReview(){
+  const name=document.getElementById('reviewName').value.trim();
+  const comment=document.getElementById('reviewComment').value.trim();
+  if(!name||!comment){showToast('يرجى ملء جميع الحقول');return;}
+  if(!reviews[currentProp.id])reviews[currentProp.id]=[];
+  reviews[currentProp.id].unshift({author:name,rating:currentRating,comment,date:new Date().toLocaleDateString('ar-EG')});
+  saveReviews();
+  renderReviews(currentProp.id);
+  document.getElementById('reviewName').value='';
+  document.getElementById('reviewComment').value='';
+  setRating(5);
+  document.getElementById('reviewSuccess').style.display='block';
+  setTimeout(()=>document.getElementById('reviewSuccess').style.display='none',3000);
+  showToast('تم إضافة التقييم بنجاح ✓','success');
+}
+function renderReviews(id){
+  const list=document.getElementById('reviewsList');
+  const propRevs=reviews[id]||[];
+  if(!propRevs.length){list.innerHTML='<div class="no-reviews">لا توجد تقييمات حتى الآن. كن أول من يقيم!</div>';return;}
+  list.innerHTML=propRevs.map(r=>`
+  <div class="review-item">
+    <div class="review-header"><div><div class="review-author">${r.author}</div><div class="review-date">${r.date}</div></div></div>
+    <div class="review-stars">${[1,2,3,4,5].map(s=>`<i class="fas fa-star${s<=r.rating?'':'-o'} ${s<=r.rating?'filled':''}"></i>`).join('')}</div>
+    <div class="review-text">${r.comment}</div>
+  </div>`).join('');
+}
+
+// ── FAVORITES PAGE ──
+function renderFavs(){
+  const grid=document.getElementById('favsGrid');
+  const empty=document.getElementById('favsEmpty');
+  const favProps=PROPERTIES.filter(p=>favorites.includes(p.id));
+  if(!favProps.length){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  grid.innerHTML=favProps.map(renderCard).join('');
+}
+
+// ── COMPARISON PAGE ──
+function renderComparison(){
+  const wrap=document.getElementById('cmpTableWrap');
+  const empty=document.getElementById('cmpEmpty');
+  const cmpProps=PROPERTIES.filter(p=>comparison.includes(p.id));
+  if(!cmpProps.length){wrap.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  const rows=[
+    ['السعر',p=>`<span style="font-size:18px;font-weight:800;color:var(--blue)">${fmt(p.price)} ج.م</span>`],
+    ['المساحة',p=>`${p.area} م²`],
+    ['غرف النوم',p=>p.bedrooms||'—'],
+    ['الحمامات',p=>p.bathrooms||'—'],
+    ['النوع',p=>typeLabel(p.type)],
+    ['الموقع',p=>p.location],
+    ['التقييم',p=>`<div style="display:flex;align-items:center;gap:6px;">${starsHTML(p.rating,12)}<span style="font-size:12px;color:var(--gray-500)">(${p.reviews})</span></div>`],
+  ];
+  wrap.innerHTML=`<table class="comparison-table">
+    <thead><tr>
+      <th>المواصفة</th>
+      ${cmpProps.map(p=>`<th><div class="comp-prop-header">
+        <div><div class="comp-prop-name">${p.title}</div><div class="comp-prop-loc">${p.location}</div></div>
+        <button class="comp-remove" onclick="toggleCmp('${p.id}');renderComparison()"><i class="fas fa-times"></i></button>
+      </div></th>`).join('')}
+    </tr></thead>
+    <tbody>${rows.map(([label,fn])=>`<tr><td class="row-label">${label}</td>${cmpProps.map(p=>`<td>${fn(p)}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table>`;
+}
+
+// ── CONTACT ──
+function callUs(){showToast('جاري الاتصال... +20 100 000 0000','info');}
+function whatsapp(){showToast('جاري فتح واتساب...','success');}
+
+// ── SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('backTop').classList.toggle('show',window.scrollY>300);
+});
+
+// ── INIT ──
+updateBadges();
+renderGrid();
+</script>
+</body>
+</html>
