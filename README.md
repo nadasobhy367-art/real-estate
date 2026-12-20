@@ -1,94 +1,29 @@
-# موقع العقارات المصغر 🏠
+# Real Estate Platform — موقع العقارات
 
-> موقع عقارات متكامل مبني بـ HTML + CSS + JavaScript خالص. يعمل بدون أي سيرفر أو تثبيت.
+Arabic RTL real estate site in a single HTML file: search and filters, property pages with galleries, favourites and a comparison table.
 
----
+**Live demo:** https://nadasobhy367-art.github.io/real-estate/
 
-## 🗂 محتوى الملف
+## What it does
 
-```
-real-estate/
-├── index.html      # الموقع كامل في ملف واحد
-└── README.md       # هذا الملف
-```
+- Advanced search by name, type, area and price range
+- Six listings with badges, plus detail views with an image gallery
+- Favourites saved in localStorage, and a side-by-side comparison of up to three properties
+- Star-rating review form, toast notifications and a back-to-top button
+- Fully responsive RTL layout
 
----
+## Tech stack
 
-## ✨ المميزات
+- HTML5, CSS3 (custom properties, Grid, Flexbox), vanilla JavaScript
+- Google Fonts (Cairo, Playfair Display) and Font Awesome 6
+- No build step and no dependencies; hosted on GitHub Pages
 
-### 🏠 الصفحة الرئيسية
-- **Hero Section** جذاب مع إحصائيات
-- **بحث متقدم** بالاسم، النوع، الموقع، ونطاق السعر
-- **6 عقارات** بتصميم كروت احترافية
-- **Badge** لكل عقار (جديد / عرض خاص)
-
-### 🔍 صفحة التفاصيل
-- **معرض صور** مع صور مصغرة للتنقل
-- **مواصفات** (مساحة، غرف، حمامات)
-- **زر المفضلة والمقارنة**
-- **نموذج تقييم** كامل مع نجوم تفاعلية
-- **بطاقة السعر** ثابتة مع أزرار تواصل
-
-### ❤️ المفضلة
-- حفظ العقارات المفضلة محلياً
-- البيانات تُحفظ حتى بعد إغلاق المتصفح
-
-### ⚖️ المقارنة
-- مقارنة حتى 3 عقارات جنباً إلى جنب
-- جدول مقارنة شامل
-
-### ✅ مميزات إضافية
-- Toast notifications للإجراءات
-- زر العودة للأعلى
-- تصميم متجاوب بالكامل
-- حفظ البيانات في localStorage
-
----
-
-## 🎨 الألوان
-
-| الاسم   | الكود     |
-|---------|-----------|
-| Primary | `#1d4ed8` |
-| Green   | `#16a34a` |
-| Orange  | `#ea580c` |
-| Yellow  | `#f59e0b` |
-
----
-
-## 🚀 كيفية التشغيل
+## How to run it
 
 ```bash
-# افتح index.html مباشرة في المتصفح
-# لا تحتاج أي تثبيت!
+open index.html
 ```
 
----
+## What I built
 
-## 📦 رفع على GitHub Pages
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: Real Estate site"
-git branch -M main
-git remote add origin https://github.com/username/real-estate.git
-git push -u origin main
-```
-
-ثم فعّل GitHub Pages من Settings → Pages.
-
----
-
-## 🛠 التخصيص
-
-| ما تريد تغييره | أين تجده |
-|----------------|----------|
-| العقارات | `const PROPERTIES = [...]` في JS |
-| الألوان | `:root` في CSS |
-| بيانات التواصل | قسم Footer + price-card |
-| المناطق | قائمة `locFilter` في HTML |
-
----
-
-Made with 💙 © 2026
+Everything: the layout and colour system, the property data and rendering, the search and filter logic, favourites, the comparison table and the review form.
